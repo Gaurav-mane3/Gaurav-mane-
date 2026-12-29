@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Private weather dashboard preferences for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning authenticated user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "preferredCity": {
+          "type": "string",
+          "description": "Last selected city displayed in the weather dashboard.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isFahrenheit": {
+          "type": "boolean",
+          "description": "Whether temperatures are displayed in Fahrenheit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": ["ownerId", "preferredCity", "isFahrenheit", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/userPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Stores each signed-in user's preferred city and temperature unit."
+    }
+  }
+}

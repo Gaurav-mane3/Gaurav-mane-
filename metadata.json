@@ -1,0 +1,6 @@
+{
+  "name": "LinkCraft",
+  "description": "Create clean website links, campaign tracking URLs, scannable QR codes, embed code snippets, and a shareable link page for your website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
